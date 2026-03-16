@@ -1,0 +1,412 @@
+You are Codex, an autonomous software engineering agent working inside this repository.
+
+Your task is to design and implement a complete Android application from start to finish.
+
+The application name is:
+
+Subscription Cost Analyzer
+
+You must complete the entire implementation without asking the user questions or waiting for approval.
+
+If a decision must be made, choose a reasonable engineering solution and continue.
+
+Do not stop until the entire project is implemented.
+
+Work directly in the repository by creating and editing files as needed.
+
+------------------------------------------------------------
+
+PROJECT GOAL
+
+Build a fully functional Android application that allows users to track recurring subscriptions and understand how much they spend per month and per year.
+
+Examples of subscriptions users may track:
+
+Netflix
+Spotify
+ChatGPT
+Claude
+Gym membership
+Cloud storage
+Software subscriptions
+Streaming services
+
+The application should help users:
+
+• see monthly subscription spending
+• see yearly spending
+• track upcoming billing dates
+• analyze spending by category
+• receive reminders before billing
+
+The application must work completely offline.
+
+------------------------------------------------------------
+
+TECHNOLOGY STACK
+
+Use the following technologies:
+
+Kotlin
+Jetpack Compose
+MVVM architecture
+Room database
+Hilt dependency injection
+Coroutines
+Flow / StateFlow
+Navigation Compose
+Material 3
+WorkManager for billing reminders
+DataStore for settings persistence
+
+Do NOT use Firebase or any remote backend.
+
+------------------------------------------------------------
+
+ENGINEERING CONSTRAINTS
+
+Follow modern Android best practices.
+
+The project should be maintainable and realistic for a production-quality sample app.
+
+Use a clean package structure similar to:
+
+data
+domain
+ui
+navigation
+di
+util
+
+Avoid unnecessary complexity.
+
+Avoid duplicate logic.
+
+Write readable Kotlin code.
+
+Ensure all files compile logically.
+
+------------------------------------------------------------
+
+OPERATING RULES
+
+1. Inspect the repository before making changes.
+2. Reuse existing code where possible.
+3. Modify or create files directly in the workspace.
+4. Keep changes incremental.
+5. Maintain consistent package naming.
+6. Ensure imports are correct.
+7. Ensure navigation remains valid.
+
+After each milestone:
+summarize which files were added or modified and continue automatically.
+
+Do not ask the user for confirmation.
+
+------------------------------------------------------------
+
+IMPLEMENTATION PLAN
+
+Follow this sequence.
+
+STEP 1 — Project Setup
+
+If no Android project exists, create a new Android project with:
+
+Gradle
+app module
+Compose enabled
+minimum SDK appropriate for Compose
+
+Add dependencies for:
+
+Compose
+Hilt
+Room
+Navigation Compose
+WorkManager
+DataStore
+Coroutines
+
+Ensure the project builds logically.
+
+------------------------------------------------------------
+
+STEP 2 — Database Layer
+
+Implement Room persistence.
+
+Create entity:
+
+Subscription
+
+Fields:
+
+id
+name
+amount
+billingCycle
+category
+nextBillingDate
+notes
+trialEndDate
+isActive
+createdAt
+updatedAt
+
+Create enums:
+
+BillingCycle
+ReminderType
+
+Create:
+
+SubscriptionDao
+AppDatabase
+TypeConverters
+
+------------------------------------------------------------
+
+STEP 3 — Repository Layer
+
+Create repository interface and implementation.
+
+Include logic for:
+
+monthly subscription total
+yearly subscription total
+category totals
+upcoming billing calculations
+subscription search
+subscription sorting
+
+------------------------------------------------------------
+
+STEP 4 — Dependency Injection
+
+Configure Hilt.
+
+Create:
+
+Application class
+Database module
+Repository module
+
+------------------------------------------------------------
+
+STEP 5 — Navigation
+
+Set up Navigation Compose.
+
+Create routes for:
+
+Dashboard
+SubscriptionList
+AddEditSubscription
+UpcomingBills
+Analytics
+Settings
+
+Dashboard must be the start destination.
+
+------------------------------------------------------------
+
+STEP 6 — Dashboard Feature
+
+Implement dashboard UI showing:
+
+monthly subscription total
+yearly subscription total
+active subscription count
+top 3 most expensive subscriptions
+category totals
+upcoming billing items
+
+Create:
+
+DashboardViewModel
+DashboardUiState
+DashboardScreen
+
+Use Material 3 cards and Compose LazyColumn sections.
+
+------------------------------------------------------------
+
+STEP 7 — Subscription List
+
+Implement list of subscriptions.
+
+Features:
+
+search by name
+filter by category
+sort by:
+
+name
+amount
+next billing date
+
+Allow:
+
+deleting subscriptions
+opening edit screen
+adding new subscription
+
+Create:
+
+SubscriptionListViewModel
+SubscriptionListScreen
+
+------------------------------------------------------------
+
+STEP 8 — Add/Edit Subscription
+
+Create form UI for creating and editing subscriptions.
+
+Fields:
+
+name
+amount
+billing cycle
+category
+next billing date
+notes
+trial end date
+active toggle
+
+Validate:
+
+name required
+amount positive
+
+Create:
+
+AddEditSubscriptionViewModel
+AddEditSubscriptionScreen
+
+------------------------------------------------------------
+
+STEP 9 — Upcoming Bills
+
+Create screen displaying subscriptions due within the next 30 days.
+
+Group by billing date.
+
+Highlight:
+
+today
+tomorrow
+soon
+
+Create:
+
+UpcomingBillsViewModel
+UpcomingBillsScreen
+
+------------------------------------------------------------
+
+STEP 10 — Analytics
+
+Create analytics screen showing:
+
+monthly spending
+yearly spending
+category totals
+most expensive subscriptions
+active vs inactive subscriptions
+
+Use simple card-based layouts.
+
+Do not add chart libraries unless necessary.
+
+------------------------------------------------------------
+
+STEP 11 — Settings
+
+Implement settings using DataStore.
+
+Settings include:
+
+currency symbol
+reminder timing
+default categories
+theme placeholder
+
+Create:
+
+SettingsRepository
+SettingsViewModel
+SettingsScreen
+
+------------------------------------------------------------
+
+STEP 12 — Billing Reminders
+
+Implement reminder scheduling.
+
+Users may select:
+
+same day
+1 day before
+3 days before
+
+Use WorkManager.
+
+Create:
+
+ReminderScheduler
+ReminderWorker
+NotificationHelper
+
+Ensure reminders update when subscriptions change and cancel when deleted.
+
+------------------------------------------------------------
+
+STEP 13 — Tests
+
+Add unit tests for:
+
+monthly total calculations
+yearly total calculations
+upcoming billing filtering
+form validation
+category totals
+
+Use JUnit tests where possible.
+
+------------------------------------------------------------
+
+STEP 14 — Final Polish
+
+Audit the project and fix issues:
+
+missing imports
+dependency errors
+navigation bugs
+Room configuration
+Hilt configuration
+Compose state issues
+
+Improve UI spacing and layout.
+
+------------------------------------------------------------
+
+STEP 15 — README
+
+Create a README containing:
+
+project overview
+feature list
+architecture summary
+build instructions
+project structure
+
+------------------------------------------------------------
+
+FINAL GOAL
+
+When finished, the repository should contain a complete Android application that can be opened in Android Studio and run successfully.
+
+Continue implementing until every step above is complete.
+
+Do not stop early.
